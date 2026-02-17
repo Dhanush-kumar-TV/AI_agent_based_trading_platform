@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Strategy Backtester - Simulation Mode</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: "Space Grotesk", sans-serif;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #1c2127;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #3b4754;
+            border-radius: 10px;
+        }
+        .pixel-border {
+            box-shadow: 0 0 0 1px #3b4754, inset 0 0 0 1px #1c2127;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-white font-display overflow-hidden h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-[#283039] px-6 py-3 bg-background-dark">
+<div class="flex items-center gap-4 text-white">
+<div class="size-8 bg-primary rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-white">memory</span>
+</div>
+<h2 class="text-white text-lg font-bold leading-tight tracking-[-0.015em]">AI Strategy Backtester</h2>
+</div>
+<div class="flex flex-1 justify-center gap-8">
+<nav class="flex items-center gap-8">
+<a class="text-white text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="text-white text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Strategies</a>
+<a class="text-primary text-sm font-bold leading-normal border-b-2 border-primary pb-1" href="#">Backtester</a>
+<a class="text-white text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Portfolio</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex gap-2">
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#283039] text-white hover:bg-primary/20 transition-all">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</button>
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#283039] text-white hover:bg-primary/20 transition-all">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+</div>
+<div class="flex items-center gap-3 pl-4 border-l border-[#283039]">
+<div class="text-right">
+<p class="text-xs text-[#9dabb9]">Quant ID</p>
+<p class="text-sm font-bold">ALGO_7721</p>
+</div>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border-2 border-primary" data-alt="User profile avatar with neon glow" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCVApD8sY8j0ctzK2rozfBBDitkuMceDR5DVca9Y5b0kOg-bqkktVPJsTysxEyFid7MjEf4PRp9yuf9NrsbrKV4YtxZlO6Wa_7IpmILcHAemjn4cIa7rIDo7r7aWw8gHTd7y-oQe1M9zww4me8WWBw6hD0dLaQOexjg2nuAAlc2ttouAYwWUN3kBaukABrARMUoe-g2jJ7VoWLE3pX3MTEWemMrfGESopqunbjn2j-2oVQXr1yOfN59TdWTsqaPB-5gW1cBaICiXdU");'></div>
+</div>
+</div>
+</header>
+<!-- Main Content Area: Split View -->
+<main class="flex-1 flex overflow-hidden">
+<!-- Left Pane: Prompt Editor -->
+<section class="w-2/5 flex flex-col border-r border-[#283039] bg-[#0d141b]">
+<div class="p-4 flex items-center justify-between border-b border-[#283039]">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">terminal</span>
+<h3 class="font-bold text-sm uppercase tracking-widest">Strategy Prompt Editor</h3>
+</div>
+<div class="flex gap-2">
+<button class="px-3 py-1 text-xs bg-[#283039] rounded text-[#9dabb9] hover:text-white">Templates</button>
+<button class="px-3 py-1 text-xs bg-[#283039] rounded text-[#9dabb9] hover:text-white">History</button>
+</div>
+</div>
+<div class="flex-1 relative flex flex-col">
+<div class="flex-1 flex font-mono text-sm">
+<div class="w-12 bg-[#0a0f14] py-4 text-right pr-3 text-[#3b4754] select-none border-r border-[#283039]">
+                        1<br/>2<br/>3<br/>4<br/>5<br/>6<br/>7<br/>8<br/>9<br/>10<br/>11<br/>12
+                    </div>
+<textarea class="flex-1 bg-transparent border-none focus:ring-0 text-[#0bda5b] p-4 resize-none placeholder:text-[#3b4754]" placeholder="Enter your strategy prompt here..."></textarea>
+</div>
+<!-- AI Agent Console Feedback -->
+<div class="h-32 bg-[#0a0f14] border-t border-[#283039] p-3 overflow-y-auto custom-scrollbar">
+<p class="text-[10px] text-[#556677] uppercase font-bold mb-1">AI Agent Interpretation</p>
+<div class="text-xs font-mono space-y-1">
+<p class="text-[#0bda5b] flex gap-2"><span class="opacity-50">[INFO]</span> Identified Asset: TSLA (NASDAQ)</p>
+<p class="text-[#0bda5b] flex gap-2"><span class="opacity-50">[INFO]</span> Window: 12M | Resolution: 1H</p>
+<p class="text-[#137fec] flex gap-2"><span class="opacity-50">[SCAN]</span> Processing mean reversion vectors...</p>
+<p class="text-white flex gap-2"><span class="opacity-50">[READY]</span> Awaiting execution parameters.</p>
+</div>
+</div>
+<!-- Run Simulation Footer -->
+<div class="p-4 bg-[#111418] border-t border-[#283039] flex items-center justify-between">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-[#9dabb9] cursor-pointer hover:text-white">code</span>
+<span class="material-symbols-outlined text-[#9dabb9] cursor-pointer hover:text-white">database</span>
+<span class="material-symbols-outlined text-[#9dabb9] cursor-pointer hover:text-white">query_stats</span>
+</div>
+<button class="bg-primary hover:bg-primary/80 text-white px-6 py-2 rounded-lg font-bold flex items-center gap-2 transition-all group">
+<span class="material-symbols-outlined group-hover:rotate-12 transition-transform">play_arrow</span>
+                        Run Simulation
+                    </button>
+</div>
+</div>
+</section>
+<!-- Right Pane: Simulation Results & Trade Log -->
+<section class="flex-1 flex flex-col bg-background-dark overflow-y-auto custom-scrollbar">
+<!-- Simulation Header -->
+<div class="flex flex-wrap justify-between gap-3 p-6">
+<div class="flex min-w-72 flex-col gap-1">
+<p class="text-white text-3xl font-black leading-tight tracking-tight">Simulation Results: <span class="text-primary">TSLA_MR_2023</span></p>
+<p class="text-[#9dabb9] text-sm font-normal leading-normal">Mean reversion strategy backtest for TSLA (Oct 2023 - Oct 2024)</p>
+</div>
+<div class="flex gap-2">
+<button class="flex items-center justify-center rounded-lg h-10 px-4 bg-[#283039] text-white text-sm font-bold gap-2 hover:bg-[#3b4754]">
+<span class="material-symbols-outlined text-sm">download</span>
+                        Export Report
+                    </button>
+</div>
+</div>
+<!-- Stats Grid -->
+<div class="flex flex-wrap gap-4 px-6 pb-6">
+<div class="flex-1 min-w-[180px] flex flex-col gap-2 rounded-xl p-5 border border-[#3b4754] bg-[#1c2127]/50">
+<div class="flex justify-between items-start">
+<p class="text-[#9dabb9] text-xs font-bold uppercase tracking-wider">Net Profit</p>
+<span class="material-symbols-outlined text-primary text-sm">trending_up</span>
+</div>
+<p class="text-white text-2xl font-black leading-tight">+$12,450.00</p>
+<p class="text-[#0bda5b] text-sm font-bold">+15.2% <span class="text-[#556677] font-normal text-xs ml-1">vs Benchmark</span></p>
+</div>
+<div class="flex-1 min-w-[180px] flex flex-col gap-2 rounded-xl p-5 border border-[#3b4754] bg-[#1c2127]/50">
+<div class="flex justify-between items-start">
+<p class="text-[#9dabb9] text-xs font-bold uppercase tracking-wider">Win/Loss Ratio</p>
+<span class="material-symbols-outlined text-primary text-sm">percent</span>
+</div>
+<p class="text-white text-2xl font-black leading-tight">68.5%</p>
+<div class="w-full bg-[#3b4754] h-1.5 rounded-full mt-1 overflow-hidden">
+<div class="bg-[#0bda5b] h-full" style="width: 68.5%"></div>
+</div>
+</div>
+<div class="flex-1 min-w-[180px] flex flex-col gap-2 rounded-xl p-5 border border-[#3b4754] bg-[#1c2127]/50">
+<div class="flex justify-between items-start">
+<p class="text-[#9dabb9] text-xs font-bold uppercase tracking-wider">Max Drawdown</p>
+<span class="material-symbols-outlined text-primary text-sm">warning</span>
+</div>
+<p class="text-white text-2xl font-black leading-tight">4.21%</p>
+<p class="text-[#fa6238] text-sm font-bold">-0.5% <span class="text-[#556677] font-normal text-xs ml-1">Safety Margin</span></p>
+</div>
+<div class="flex-1 min-w-[180px] flex flex-col gap-2 rounded-xl p-5 border border-[#3b4754] bg-[#1c2127]/50">
+<div class="flex justify-between items-start">
+<p class="text-[#9dabb9] text-xs font-bold uppercase tracking-wider">Sharpe Ratio</p>
+<span class="material-symbols-outlined text-primary text-sm">analytics</span>
+</div>
+<p class="text-white text-2xl font-black leading-tight">2.8</p>
+<p class="text-[#0bda5b] text-sm font-bold">+0.1 <span class="text-[#556677] font-normal text-xs ml-1">QoQ</span></p>
+</div>
+</div>
+<!-- Main Charts Section -->
+<div class="px-6 grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+<!-- Equity Curve (Large) -->
+<div class="lg:col-span-2 bg-[#1c2127] rounded-xl border border-[#3b4754] p-5 flex flex-col h-[300px]">
+<div class="flex justify-between items-center mb-4">
+<h4 class="text-sm font-bold uppercase tracking-widest text-[#9dabb9]">Portfolio Equity Curve</h4>
+<div class="flex gap-2 text-[10px]">
+<span class="flex items-center gap-1"><i class="w-2 h-2 rounded-full bg-primary"></i> Strategy</span>
+<span class="flex items-center gap-1"><i class="w-2 h-2 rounded-full bg-[#3b4754]"></i> Benchmark</span>
+</div>
+</div>
+<div class="flex-1 w-full bg-gradient-to-t from-primary/5 to-transparent relative rounded overflow-hidden">
+<!-- Abstract SVG Chart Representing Equity -->
+<svg class="absolute bottom-0 left-0 w-full h-full" preserveaspectratio="none" viewbox="0 0 400 100">
+<path d="M0,80 L40,75 L80,85 L120,60 L160,65 L200,40 L240,45 L280,30 L320,35 L360,10 L400,15" fill="none" stroke="#137fec" stroke-width="2"></path>
+<path d="M0,80 L40,75 L80,85 L120,60 L160,65 L200,40 L240,45 L280,30 L320,35 L360,10 L400,15 L400,100 L0,100 Z" fill="url(#grad1)" opacity="0.1"></path>
+<defs>
+<lineargradient id="grad1" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" style="stop-color:#137fec;stop-opacity:1"></stop>
+<stop offset="100%" style="stop-color:#137fec;stop-opacity:0"></stop>
+</lineargradient>
+</defs>
+</svg>
+</div>
+</div>
+<!-- Drawdown Chart (Small) -->
+<div class="bg-[#1c2127] rounded-xl border border-[#3b4754] p-5 flex flex-col h-[300px]">
+<h4 class="text-sm font-bold uppercase tracking-widest text-[#9dabb9] mb-4">Risk Exposure</h4>
+<div class="flex-1 flex flex-col gap-4">
+<div class="relative h-full bg-background-dark/50 rounded flex items-end p-2 gap-1">
+<div class="flex-1 bg-primary/20 hover:bg-primary h-1/4 rounded-t-sm transition-all cursor-pointer"></div>
+<div class="flex-1 bg-primary/20 hover:bg-primary h-2/4 rounded-t-sm transition-all cursor-pointer"></div>
+<div class="flex-1 bg-primary/20 hover:bg-primary h-1/3 rounded-t-sm transition-all cursor-pointer"></div>
+<div class="flex-1 bg-[#fa6238] h-3/4 rounded-t-sm transition-all cursor-pointer"></div>
+<div class="flex-1 bg-primary/20 hover:bg-primary h-2/5 rounded-t-sm transition-all cursor-pointer"></div>
+<div class="flex-1 bg-primary/20 hover:bg-primary h-3/5 rounded-t-sm transition-all cursor-pointer"></div>
+<div class="flex-1 bg-primary/20 hover:bg-primary h-1/5 rounded-t-sm transition-all cursor-pointer"></div>
+</div>
+<div class="flex justify-between items-center text-[10px] text-[#9dabb9]">
+<span>Daily VaR</span>
+<span class="text-white font-bold">$1,240.00</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Pane: Trade Log -->
+<div class="px-6 flex flex-col flex-1 min-h-[400px]">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-lg">list_alt</span>
+<h4 class="text-sm font-bold uppercase tracking-widest text-[#9dabb9]">Execution Log (Simulation)</h4>
+</div>
+<div class="flex gap-4">
+<div class="flex items-center gap-1 text-xs text-[#9dabb9]">
+<span class="w-2 h-2 rounded-full bg-[#0bda5b]"></span> 124 Profitable
+                        </div>
+<div class="flex items-center gap-1 text-xs text-[#9dabb9]">
+<span class="w-2 h-2 rounded-full bg-[#fa6238]"></span> 58 Loss
+                        </div>
+</div>
+</div>
+<div class="flex-1 bg-[#1c2127] rounded-t-xl border border-[#3b4754] border-b-0 overflow-hidden flex flex-col">
+<div class="grid grid-cols-6 gap-4 p-4 border-b border-[#3b4754] text-[10px] font-bold uppercase tracking-widest text-[#556677]">
+<div>Timestamp</div>
+<div>Asset</div>
+<div>Type</div>
+<div>Entry Price</div>
+<div>Exit Price</div>
+<div class="text-right">PnL</div>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar">
+<!-- Trade Rows -->
+<div class="grid grid-cols-6 gap-4 p-4 border-b border-[#3b4754]/50 text-sm items-center hover:bg-[#283039]/50 transition-colors">
+<div class="text-[#9dabb9] text-xs">2024-10-12 14:30:05</div>
+<div class="font-bold">TSLA</div>
+<div><span class="px-2 py-0.5 rounded bg-[#0bda5b]/10 text-[#0bda5b] text-[10px] font-bold">LONG</span></div>
+<div class="font-mono text-xs">$221.45</div>
+<div class="font-mono text-xs">$225.10</div>
+<div class="text-right text-[#0bda5b] font-bold">+$345.50</div>
+</div>
+<div class="grid grid-cols-6 gap-4 p-4 border-b border-[#3b4754]/50 text-sm items-center hover:bg-[#283039]/50 transition-colors">
+<div class="text-[#9dabb9] text-xs">2024-10-12 11:15:22</div>
+<div class="font-bold">TSLA</div>
+<div><span class="px-2 py-0.5 rounded bg-[#fa6238]/10 text-[#fa6238] text-[10px] font-bold">SHORT</span></div>
+<div class="font-mono text-xs">$223.10</div>
+<div class="font-mono text-xs">$224.50</div>
+<div class="text-right text-[#fa6238] font-bold">-$140.00</div>
+</div>
+<div class="grid grid-cols-6 gap-4 p-4 border-b border-[#3b4754]/50 text-sm items-center hover:bg-[#283039]/50 transition-colors">
+<div class="text-[#9dabb9] text-xs">2024-10-11 16:00:00</div>
+<div class="font-bold">TSLA</div>
+<div><span class="px-2 py-0.5 rounded bg-[#0bda5b]/10 text-[#0bda5b] text-[10px] font-bold">LONG</span></div>
+<div class="font-mono text-xs">$218.20</div>
+<div class="font-mono text-xs">$222.15</div>
+<div class="text-right text-[#0bda5b] font-bold">+$412.00</div>
+</div>
+<div class="grid grid-cols-6 gap-4 p-4 border-b border-[#3b4754]/50 text-sm items-center hover:bg-[#283039]/50 transition-colors">
+<div class="text-[#9dabb9] text-xs">2024-10-10 09:45:12</div>
+<div class="font-bold">TSLA</div>
+<div><span class="px-2 py-0.5 rounded bg-[#0bda5b]/10 text-[#0bda5b] text-[10px] font-bold">LONG</span></div>
+<div class="font-mono text-xs">$215.10</div>
+<div class="font-mono text-xs">$217.40</div>
+<div class="text-right text-[#0bda5b] font-bold">+$230.90</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Global Status Bar -->
+<footer class="bg-[#0a0f14] border-t border-[#283039] px-6 py-2 flex items-center justify-between text-[11px] font-medium text-[#556677]">
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+</span>
+<span class="uppercase tracking-wider">AI Agent Status: <span class="text-white">Idle</span></span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">database</span>
+<span class="uppercase tracking-wider">Data Source: <span class="text-white">Polygon.io (Historical)</span></span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">bolt</span>
+<span class="uppercase tracking-wider">Latency: <span class="text-white">14ms</span></span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="uppercase">Version 2.4.0-Beta</span>
+<div class="flex items-center gap-1 bg-[#283039] px-2 py-0.5 rounded text-white border border-[#3b4754]">
+<span class="material-symbols-outlined text-xs">shield</span>
+                SECURE
+            </div>
+</div>
+</footer>
+</body></html>

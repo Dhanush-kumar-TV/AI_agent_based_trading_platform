@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Live Deployment Modal | AlgoTrade AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec13",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102210",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: "Space Grotesk", sans-serif;
+        }
+        .scanline-bg {
+            background: linear-gradient(
+                to bottom,
+                rgba(19, 236, 19, 0.03) 50%,
+                rgba(0, 0, 0, 0) 50%
+            );
+            background-size: 100% 4px;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-white min-h-screen">
+<!-- Dashboard Background (Blurred Overlay Context) -->
+<div class="fixed inset-0 z-0 flex flex-col opacity-30 grayscale blur-[2px]">
+<header class="flex items-center justify-between border-b border-[#283928] px-10 py-3 bg-[#111811]">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4">
+<div class="size-6 text-primary">
+<span class="material-symbols-outlined">terminal</span>
+</div>
+<h2 class="text-lg font-bold">AlgoTrade AI</h2>
+</div>
+<div class="flex gap-9">
+<span class="text-sm font-medium opacity-50">Dashboard</span>
+<span class="text-sm font-medium opacity-50">Strategies</span>
+<span class="text-sm font-medium opacity-50">Portfolio</span>
+</div>
+</div>
+</header>
+<div class="flex-1 p-10 grid grid-cols-3 gap-6">
+<div class="h-64 bg-[#1c271c] rounded-xl border border-[#283928]"></div>
+<div class="h-64 bg-[#1c271c] rounded-xl border border-[#283928]"></div>
+<div class="h-64 bg-[#1c271c] rounded-xl border border-[#283928]"></div>
+<div class="h-64 bg-[#1c271c] rounded-xl border border-[#283928] col-span-2"></div>
+<div class="h-64 bg-[#1c271c] rounded-xl border border-[#283928]"></div>
+</div>
+</div>
+<!-- Modal Overlay -->
+<div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+<div class="max-w-[800px] w-full bg-[#111811] border border-[#283928] rounded-xl shadow-2xl overflow-hidden flex flex-col">
+<!-- Header -->
+<div class="flex flex-wrap justify-between items-center gap-3 p-6 border-b border-[#283928]">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-2xl">rocket_launch</span>
+<h1 class="text-white text-3xl font-black tracking-tight">Confirm Live Deployment</h1>
+</div>
+<p class="text-[#9db99d] text-sm">Review your strategy parameters before committing capital to the market.</p>
+</div>
+<div class="flex items-center gap-2 bg-primary/10 border border-primary/30 px-3 py-1 rounded-full">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+</span>
+<span class="text-primary text-xs font-bold uppercase tracking-widest">Live Status</span>
+</div>
+</div>
+<!-- Scrollable Content Area -->
+<div class="flex-1 overflow-y-auto max-h-[70vh] p-6 space-y-8">
+<!-- Strategy Summary Section -->
+<section>
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary">psychology</span>
+<h2 class="text-white text-lg font-bold leading-tight">AI Strategy: Momentum Scalper</h2>
+</div>
+<div class="flex flex-col @xl:flex-row items-stretch justify-start rounded-lg shadow-[0_0_4px_rgba(0,0,0,0.1)] bg-[#1c271c] border border-[#283928] overflow-hidden">
+<div class="w-full @xl:w-1/3 bg-center bg-no-repeat aspect-video bg-cover scanline-bg flex items-center justify-center border-r border-[#283928]" data-alt="Abstract data visualization with green neon lines">
+<span class="material-symbols-outlined text-primary/50 text-6xl">monitoring</span>
+</div>
+<div class="flex w-full grow flex-col justify-center gap-2 p-4">
+<div class="flex flex-col gap-2">
+<div class="flex items-start gap-2">
+<span class="text-primary font-mono text-sm">[PROMPT]</span>
+<p class="text-[#9db99d] text-sm leading-relaxed">
+                                        Execute trades based on high-volatility breakouts with RSI confirmation on 5m intervals. Target liquidity pools.
+                                    </p>
+</div>
+<div class="flex items-start gap-2">
+<span class="text-primary font-mono text-sm">[LOGIC]</span>
+<p class="text-[#9db99d] text-sm leading-relaxed">
+                                        Trend following with automated liquidity provider detection and dynamic spread adjustment.
+                                    </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Risk Management Section -->
+<section>
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary">shield_lock</span>
+<h2 class="text-white text-lg font-bold leading-tight">Risk Management Settings</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4">
+<!-- Stop Loss -->
+<div class="flex flex-col gap-2">
+<label class="text-white text-sm font-medium flex justify-between">
+<span>Stop Loss (%)</span>
+<span class="text-primary/70 text-xs font-mono">-2.5%</span>
+</label>
+<div class="relative group">
+<input class="form-input w-full rounded-lg text-white focus:outline-0 focus:ring-1 focus:ring-primary border border-[#3b543b] bg-[#1c271c] h-12 px-4 font-mono" step="0.1" type="number" value="2.5"/>
+<span class="absolute right-4 top-1/2 -translate-y-1/2 text-[#9db99d] text-sm">%</span>
+</div>
+</div>
+<!-- Take Profit -->
+<div class="flex flex-col gap-2">
+<label class="text-white text-sm font-medium flex justify-between">
+<span>Take Profit (%)</span>
+<span class="text-primary/70 text-xs font-mono">+5.0%</span>
+</label>
+<div class="relative group">
+<input class="form-input w-full rounded-lg text-white focus:outline-0 focus:ring-1 focus:ring-primary border border-[#3b543b] bg-[#1c271c] h-12 px-4 font-mono" step="0.1" type="number" value="5.0"/>
+<span class="absolute right-4 top-1/2 -translate-y-1/2 text-[#9db99d] text-sm">%</span>
+</div>
+</div>
+<!-- Max Daily Loss -->
+<div class="flex flex-col gap-2">
+<label class="text-white text-sm font-medium">Max Daily Loss (USD)</label>
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-[#9db99d] text-sm">$</span>
+<input class="form-input w-full rounded-lg text-white focus:outline-0 focus:ring-1 focus:ring-primary border border-[#3b543b] bg-[#1c271c] h-12 pl-8 pr-4 font-mono" type="text" value="500.00"/>
+</div>
+</div>
+<!-- Position Sizing -->
+<div class="flex flex-col gap-2">
+<label class="text-white text-sm font-medium">Position Sizing</label>
+<div class="flex items-center gap-2 p-1 bg-[#283928] rounded-lg">
+<button class="flex-1 py-2 text-xs font-bold rounded bg-primary text-black transition-all">FIXED</button>
+<button class="flex-1 py-2 text-xs font-bold rounded text-white hover:bg-[#3b543b] transition-all">% CAPITAL</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Safety Switch -->
+<section class="bg-primary/5 border border-primary/20 rounded-xl p-5">
+<div class="flex items-center justify-between gap-4">
+<div class="flex items-start gap-3">
+<div class="mt-1 flex items-center justify-center size-10 rounded bg-primary/20 text-primary">
+<span class="material-symbols-outlined">bolt</span>
+</div>
+<div class="flex flex-col">
+<h3 class="text-white font-bold">Volatility Safety Switch</h3>
+<p class="text-[#9db99d] text-xs leading-normal max-w-md">Automatically pause the AI agent and liquidate positions if the VIX surges above 25% or local volatility spikes 3x within 10 minutes.</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-14 h-7 bg-[#283928] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:start-[4px] after:bg-[#9db99d] after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-primary peer-checked:after:bg-black"></div>
+</label>
+</div>
+</section>
+</div>
+<!-- Footer Actions -->
+<div class="p-6 border-t border-[#283928] flex items-center justify-end gap-4 bg-[#141d14]">
+<button class="px-6 h-12 text-[#9db99d] hover:text-white font-bold transition-colors">
+                    Cancel
+                </button>
+<button class="min-w-[200px] flex items-center justify-center gap-2 px-8 h-12 bg-primary text-black rounded-lg font-black uppercase tracking-wider hover:brightness-110 active:scale-95 transition-all shadow-[0_0_20px_rgba(19,236,19,0.3)]">
+<span class="material-symbols-outlined">play_arrow</span>
+                    Deploy Strategy
+                </button>
+</div>
+</div>
+</div>
+</body></html>

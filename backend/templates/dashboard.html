@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>AlgoTrader Pro | Dashboard</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                        "surface-dark": "#1c2632",
+                        "border-dark": "#2d3a4b",
+                        "success": "#10b981",
+                        "danger": "#ef4444"
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        body { font-family: 'Space Grotesk', sans-serif; }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #2d3a4b; border-radius: 10px; }
+        .chart-bg {
+            background-image: linear-gradient(to right, #2d3a4b11 1px, transparent 1px),
+                              linear-gradient(to bottom, #2d3a4b11 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-border-dark bg-white dark:bg-background-dark px-6 py-3 sticky top-0 z-50">
+    <div class="flex items-center gap-8">
+        <div class="flex items-center gap-3 text-primary">
+            <div class="size-8 bg-primary rounded-lg flex items-center justify-center text-white">
+                <span class="material-symbols-outlined">bolt</span>
+            </div>
+            <h2 class="text-slate-900 dark:text-white text-xl font-bold leading-tight tracking-tight font-display">AlgoTrader Pro</h2>
+        </div>
+        <div class="hidden lg:flex items-center gap-6">
+            <div class="flex flex-col">
+                <span class="text-[10px] uppercase text-slate-400 font-bold tracking-widest">NIFTY 50</span>
+                <span class="text-sm font-semibold text-success">22,045.30 (+0.45%)</span>
+            </div>
+            <div class="flex flex-col border-l border-border-dark pl-6">
+                <span class="text-[10px] uppercase text-slate-400 font-bold tracking-widest">SENSEX</span>
+                <span class="text-sm font-semibold text-success">72,560.15 (+0.38%)</span>
+            </div>
+        </div>
+    </div>
+    <div class="flex items-center gap-4">
+        <div class="flex gap-2 border-l border-border-dark pl-4 ml-2">
+            <div class="h-10 w-10 rounded-full bg-primary/20 flex items-center justify-center border border-primary/30 ml-2">
+                <span class="material-symbols-outlined text-primary">person</span>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="flex flex-1 overflow-hidden">
+    <!-- Left Sidebar: Watchlist -->
+    <aside class="w-[320px] flex-shrink-0 border-r border-slate-200 dark:border-border-dark bg-white dark:bg-background-dark flex flex-col hidden lg:flex">
+        <div class="p-4 border-b border-border-dark flex flex-col gap-3">
+            <div class="flex justify-between items-center">
+                <h3 class="font-bold text-sm tracking-wide">WATCHLIST</h3>
+                <span class="text-[10px] bg-slate-100 dark:bg-surface-dark px-2 py-1 rounded text-slate-400">50 Stocks</span>
+            </div>
+            <!-- Search & Filters -->
+            <div class="flex flex-col gap-2">
+                <div class="relative">
+                    <span class="material-symbols-outlined absolute left-2 top-2 text-slate-400 text-sm">search</span>
+                    <input id="stockSearch" type="text" placeholder="Search Company..." class="w-full bg-slate-100 dark:bg-surface-dark rounded pl-8 pr-2 py-1.5 text-xs text-white border border-transparent focus:border-primary focus:ring-0">
+                </div>
+                <div class="flex gap-2">
+                    <select id="sortFilter" class="flex-1 bg-slate-100 dark:bg-surface-dark rounded px-2 py-1 text-[10px] text-white border-transparent focus:border-primary focus:ring-0" onchange="filterWatchlist()">
+                        <option value="name_asc">Name (A-Z)</option>
+                        <option value="name_desc">Name (Z-A)</option>
+                        <option value="growth_desc">Growth (High-Low)</option>
+                        <option value="growth_asc">Growth (Low-High)</option>
+                    </select>
+                    <button onclick="toggleSectorView()" class="bg-primary/10 text-primary text-[10px] font-bold px-3 py-1 rounded hover:bg-primary hover:text-white transition-colors">
+                        SECTORS
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="flex-1 overflow-y-auto custom-scrollbar" id="watchlistContainer">
+            <!-- Dynamic Watchlist Items -->
+            <!--WATCHLIST_ROWS-->
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 flex flex-col overflow-hidden bg-slate-50 dark:bg-background-dark">
+        <!-- Dashboard Top: Stats -->
+        <div class="flex flex-wrap gap-4 p-4 lg:p-6 bg-white dark:bg-background-dark/50 border-b border-border-dark">
+            <div class="flex min-w-[200px] flex-1 flex-col gap-1 rounded-xl p-5 border border-slate-200 dark:border-border-dark bg-white dark:bg-surface-dark shadow-sm">
+                <p class="text-slate-500 text-xs font-bold uppercase tracking-wider">Margin Available</p>
+                <div class="flex items-end justify-between">
+                    <p class="text-slate-900 dark:text-white tracking-tight text-2xl font-bold leading-tight"><!--CASH_BALANCE--></p>
+                    <p class="text-success text-xs font-bold mb-1">Ready</p>
+                </div>
+            </div>
+            <div class="flex min-w-[200px] flex-1 flex-col gap-1 rounded-xl p-5 border border-slate-200 dark:border-border-dark bg-white dark:bg-surface-dark shadow-sm">
+                <p class="text-slate-500 text-xs font-bold uppercase tracking-wider">Used Margin</p>
+                <div class="flex items-end justify-between">
+                    <p class="text-slate-900 dark:text-white tracking-tight text-2xl font-bold leading-tight"><!--INVESTED_AMOUNT--></p>
+                     <p class="text-slate-400 text-xs font-medium mb-1"><!--INVESTED_COUNT--></p>
+                </div>
+            </div>
+            <div class="flex min-w-[200px] flex-1 flex-col gap-1 rounded-xl p-5 border border-slate-200 dark:border-border-dark bg-white dark:bg-surface-dark shadow-sm">
+                <p class="text-slate-500 text-xs font-bold uppercase tracking-wider">Total Equity</p>
+                <div class="flex items-end justify-between">
+                    <p class="text-slate-900 dark:text-white tracking-tight text-2xl font-bold leading-tight"><!--PORTFOLIO_VALUE--></p>
+                    <p class="text-success text-xs font-bold mb-1"><!--TOTAL_RETURN--></p>
+                </div>
+            </div>
+            <div class="flex min-w-[200px] flex-1 flex-col gap-1 rounded-xl p-5 border border-primary/30 dark:border-primary/20 bg-primary/5 dark:bg-primary/10 shadow-sm">
+                <p class="text-primary text-xs font-bold uppercase tracking-wider">Total P&L</p>
+                <div class="flex items-end justify-between">
+                    <p class="text-slate-900 dark:text-white tracking-tight text-2xl font-bold leading-tight"><!--TOTAL_PNL--></p>
+                    <p class="text-success text-xs font-bold mb-1">Realized: <!--REALIZED_PNL--></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Container (Chart + Tables) -->
+        <div class="flex-1 overflow-y-auto custom-scrollbar flex flex-col">
+            <!-- Chart Section (Simplified Placeholder) -->
+            <!-- TradingView Widget BEGIN -->
+            <div class="m-4 lg:m-6 bg-white dark:bg-surface-dark rounded-xl border border-slate-200 dark:border-border-dark shadow-sm overflow-hidden" style="height: 400px;">
+                <div class="tradingview-widget-container" style="height: 100%; width: 100%;">
+                    <div id="tradingview_chart" style="height: 100%; width: 100%;"></div>
+                    <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+                    <script type="text/javascript">
+                    // Function to update chart
+                    window.openTradingViewChart = function(symbol) {
+                        // Fix for TradingView symbols: 
+                        // 1. Replace special chars: '&' -> '_', '-' -> '_'
+                        // 2. Ensure it's treated as an Indian stock
+                        var tvSymbol = symbol.replace(/&/g, '_').replace(/-/g, '_');
+                        
+                        // Explicitly prefix with NSE
+                        var fullSymbol = "NSE:" + tvSymbol;
+                        
+                        console.log("Opening Chart for:", fullSymbol);
+
+                        new TradingView.widget(
+                        {
+                        "autosize": true,
+                        "symbol": fullSymbol,
+                        "interval": "D",
+                        "timezone": "Asia/Kolkata",
+                        "theme": "dark",
+                        "style": "1",
+                        "locale": "in",
+                        "toolbar_bg": "#f1f3f6",
+                        "enable_publishing": false,
+                        "allow_symbol_change": true,
+                        "container_id": "tradingview_chart",
+                        "hide_side_toolbar": false,
+                        "details": true,
+                        "studies": [
+                            "MASimple@tv-basicstudies",
+                            "RSI@tv-basicstudies"
+                        ],
+                        "show_popup_button": true,
+                        "popup_width": "1000",
+                        "popup_height": "650"
+                        }
+                        );
+                    }
+                    
+                    // Initial Load
+                    new TradingView.widget(
+                    {
+                    "autosize": true,
+                    "symbol": "NSE:RELIANCE",
+                    "interval": "D",
+                    "timezone": "Asia/Kolkata",
+                    "theme": "dark",
+                    "style": "1",
+                    "locale": "in",
+                    "toolbar_bg": "#f1f3f6",
+                    "enable_publishing": false,
+                    "allow_symbol_change": true,
+                    "container_id": "tradingview_chart",
+                    "hide_side_toolbar": false,
+                    "details": true,
+                     "studies": [
+                            "MASimple@tv-basicstudies",
+                            "RSI@tv-basicstudies"
+                        ],
+                    "show_popup_button": true,
+                    "popup_width": "1000",
+                    "popup_height": "650"
+                    }
+                    );
+                    </script>
+                </div>
+            </div>
+            <!-- TradingView Widget END -->
+
+            <!-- Bottom Tables: Positions & Holdings -->
+            <div class="mx-4 lg:mx-6 mb-6 flex-1 flex flex-col bg-white dark:bg-surface-dark rounded-xl border border-slate-200 dark:border-border-dark shadow-sm">
+                <div class="flex border-b border-slate-200 dark:border-border-dark px-4 overflow-x-auto scrollbar-hide">
+                    <button class="px-6 py-4 border-b-2 border-primary text-primary text-xs font-bold whitespace-nowrap">POSITIONS</button>
+                    <button class="px-6 py-4 border-b-2 border-transparent text-slate-500 text-xs font-bold hover:text-slate-300 transition-colors whitespace-nowrap">RECENT TRADES</button>
+                </div>
+                
+                <!-- POSITIONS TABLE -->
+                <div class="overflow-x-auto">
+                     <h3 class="px-6 py-4 font-bold text-sm bg-slate-50 dark:bg-background-dark/30 border-b dark:border-border-dark">Current Open Positions</h3>
+                    <table class="w-full text-left">
+                        <thead>
+                            <tr class="text-[10px] text-slate-400 font-bold uppercase tracking-wider bg-slate-50 dark:bg-background-dark/30">
+                                <th class="px-6 py-3">Instrument</th>
+                                <th class="px-6 py-3 text-right">Qty</th>
+                                <th class="px-6 py-3 text-right">ATP / LTP</th>
+                                <th class="px-6 py-3 text-right">LTP / Current</th>
+                                <th class="px-6 py-3 text-right">Value</th>
+                                <th class="px-6 py-3 text-right">P&L</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 dark:divide-border-dark">
+                            <!--POSITIONS_ROWS-->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- TRADES SECTION -->
+                <div class="overflow-x-auto mt-8">
+                    <h3 class="px-6 py-4 font-bold text-sm bg-slate-50 dark:bg-background-dark/30 border-t border-b dark:border-border-dark">Recent Executed Executed Trades</h3>
+                    <table class="w-full text-left">
+                         <thead>
+                            <tr class="text-[10px] text-slate-400 font-bold uppercase tracking-wider bg-slate-50 dark:bg-background-dark/30">
+                                <th class="px-6 py-3">Instrument</th>
+                                <th class="px-6 py-3 text-right">Qty</th>
+                                <th class="px-6 py-3 text-right">Final P&L</th>
+                                <th class="px-6 py-3 text-right">Time</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 dark:divide-border-dark">
+                             <!--TRADES_ROWS-->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- Bottom Status Bar -->
+<footer class="h-6 bg-slate-100 dark:bg-surface-dark border-t border-slate-200 dark:border-border-dark flex items-center px-4 justify-between">
+    <div class="flex items-center gap-4">
+        <div class="flex items-center gap-1">
+            <span class="material-symbols-outlined text-[12px] text-success">cloud_done</span>
+            <span class="text-[10px] font-medium text-slate-500">System Online</span>
+        </div>
+        <div class="h-3 w-px bg-slate-300 dark:bg-border-dark"></div>
+        <span class="text-[10px] font-medium text-slate-500">Paper Trading Active</span>
+    </div>
+    <div class="flex items-center gap-4">
+         <span class="text-[10px] font-medium text-slate-500">Auto-Refreshes every 5s</span>
+    </div>
+</footer>
+
+<script>
+    // Search and Sort Logic for Watchlist
+    const searchInput = document.getElementById('stockSearch');
+    const sortFilter = document.getElementById('sortFilter');
+    const watchlistContainer = document.getElementById('watchlistContainer');
+    let isSectorView = false;
+
+    // Attach event listener
+    searchInput.addEventListener('keyup', filterWatchlist);
+
+    function filterWatchlist() {
+        const filter = searchInput.value.toUpperCase();
+        const items = document.getElementsByClassName('watchlist-item');
+        const sortValue = sortFilter.value; // name_asc, name_desc, growth_asc, growth_desc
+
+        // 1. Convert to Array for sorting
+        let itemsArray = Array.from(items);
+
+        // 2. Filter logic (search)
+        itemsArray.forEach(item => {
+            const symbol = item.getAttribute('data-symbol');
+            const sector = item.getAttribute('data-sector').toUpperCase();
+            if (symbol.toUpperCase().indexOf(filter) > -1 || sector.indexOf(filter) > -1) {
+                item.style.display = "";
+            } else {
+                item.style.display = "none";
+            }
+        });
+
+        // 3. Sorting Logic
+        itemsArray.sort((a, b) => {
+            if (sortValue === 'name_asc') {
+                return a.getAttribute('data-symbol').localeCompare(b.getAttribute('data-symbol'));
+            } else if (sortValue === 'name_desc') {
+                return b.getAttribute('data-symbol').localeCompare(a.getAttribute('data-symbol'));
+            } else if (sortValue === 'growth_desc') {
+                return parseFloat(b.getAttribute('data-growth')) - parseFloat(a.getAttribute('data-growth'));
+            } else if (sortValue === 'growth_asc') {
+                return parseFloat(a.getAttribute('data-growth')) - parseFloat(b.getAttribute('data-growth'));
+            }
+        });
+
+        // 4. Re-append sorted items (or handle Sector View)
+        if (isSectorView) {
+            renderSectorView(itemsArray);
+        } else {
+            watchlistContainer.innerHTML = ''; // clear
+            itemsArray.forEach(item => watchlistContainer.appendChild(item));
+        }
+    }
+
+    function renderSectorView(itemsArray) {
+        // Group by sector
+        const sectors = {};
+        itemsArray.forEach(item => {
+            if (item.style.display === 'none') return; // skip hidden
+            const sec = item.getAttribute('data-sector');
+            if (!sectors[sec]) sectors[sec] = [];
+            sectors[sec].push(item);
+        });
+
+        watchlistContainer.innerHTML = '';
+        
+        // Sort sector names
+        const sectorNames = Object.keys(sectors).sort();
+        
+        sectorNames.forEach(secName => {
+            // Create Sector Header
+            const header = document.createElement('div');
+            header.className = "px-4 py-2 bg-slate-200 dark:bg-border-dark text-[10px] font-bold text-slate-500 uppercase tracking-wider sticky top-0 z-10";
+            header.innerText = secName;
+            watchlistContainer.appendChild(header);
+            
+            // Append items
+            sectors[secName].forEach(item => watchlistContainer.appendChild(item));
+        });
+    }
+
+    function toggleSectorView() {
+        isSectorView = !isSectorView;
+        filterWatchlist(); // re-render
+    }
+
+    // Auto Refresh with State Preservation (simple)
+    // Removed full page reload. Now using AJAX polling for smoother real-time feel.
+    
+    async function fetchLiveMarketData() {
+        try {
+            console.log('Fetching live market data...');
+            const response = await fetch('/api/live-market-data');
+            const result = await response.json();
+            
+            console.log('Market data received:', result);
+            
+            if (result.status === 'success' && result.data) {
+                console.log('Updating UI with', result.data.length, 'stocks');
+                updateWatchlistUI(result.data);
+            } else {
+                console.warn('No data received or error status');
+            }
+        } catch (error) {
+            console.error("Failed to fetch live data:", error);
+        }
+    }
+    
+    function updateWatchlistUI(stockData) {
+        // Create a map for faster lookup
+        const dataMap = new Map(stockData.map(item => [item.symbol, item]));
+        
+        console.log('Data map created with', dataMap.size, 'entries');
+        
+        const items = document.getElementsByClassName('watchlist-item');
+        console.log('Found', items.length, 'watchlist items');
+        
+        let updatedCount = 0;
+        
+        for (let item of items) {
+            const symbol = item.getAttribute('data-symbol');
+            const stock = dataMap.get(symbol);
+            
+            if (stock) {
+                // Find price element - it's the second span in the first flex div
+                const priceSpans = item.querySelectorAll('.flex.justify-between .font-bold');
+                if (priceSpans.length >= 2) {
+                    const priceEl = priceSpans[1];
+                    const newPrice = '₹' + parseFloat(stock.last_price).toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+                    
+                    if (priceEl.textContent !== newPrice) {
+                        priceEl.textContent = newPrice;
+                        // Add flash animation
+                        priceEl.style.backgroundColor = '#10b981';
+                        setTimeout(() => { priceEl.style.backgroundColor = ''; }, 300);
+                    }
+                }
+                
+                // Find change element - it's in the second flex div
+                const changeSpans = item.querySelectorAll('.flex.items-center .font-medium');
+                if (changeSpans.length > 0) {
+                    const changeEl = changeSpans[changeSpans.length - 1];
+                    const pChange = parseFloat(stock.change);
+                    const pChangeStr = (pChange > 0 ? "+" : "") + pChange.toFixed(2) + "%";
+                    
+                    changeEl.textContent = pChangeStr;
+                    changeEl.className = `text-[10px] font-medium ${pChange >= 0 ? 'text-success' : 'text-danger'}`;
+                    
+                    // Update growth data attribute for sorting
+                    item.setAttribute('data-growth', pChange);
+                }
+                
+                updatedCount++;
+            }
+        }
+        
+        console.log('Updated', updatedCount, 'watchlist items');
+    }
+
+    // Poll every 500ms for that "millisecond" live feel
+    setInterval(fetchLiveMarketData, 500);
+    
+    // Initial call
+    fetchLiveMarketData();
+</script>
+</body>
+</html>

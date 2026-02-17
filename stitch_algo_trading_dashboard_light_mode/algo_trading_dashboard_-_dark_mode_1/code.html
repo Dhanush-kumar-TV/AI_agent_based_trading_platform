@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AlgoTrade Pro | AI-Powered Terminal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#0a0f14",
+                        "surface-dark": "#121b24",
+                        "border-dark": "#1f2b37",
+                        "trading-green": "#00d16e",
+                        "trading-red": "#ff4d4d",
+                        "ai-purple": "#8b5cf6"
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #283039;
+            border-radius: 10px;
+        }
+        .ai-glow {
+            box-shadow: 0 0 15px rgba(139, 92, 246, 0.15);
+        }
+        .command-gradient {
+            background: linear-gradient(90deg, rgba(19, 127, 236, 0.05) 0%, rgba(139, 92, 246, 0.05) 100%);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex flex-col overflow-hidden">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-border-dark bg-background-light dark:bg-background-dark px-6 py-3 sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-primary">
+<div class="size-8">
+<svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M36.7273 44C33.9891 44 31.6043 39.8386 30.3636 33.69C29.123 39.8386 26.7382 44 24 44C21.2618 44 18.877 39.8386 17.6364 33.69C16.3957 39.8386 14.0109 44 11.2727 44C7.25611 44 4 35.0457 4 24C4 12.9543 7.25611 4 11.2727 4C14.0109 4 16.3957 8.16144 17.6364 14.31C18.877 8.16144 21.2618 4 24 4C26.7382 4 29.123 8.16144 30.3636 14.31C31.6043 8.16144 33.9891 4 36.7273 4C40.7439 4 44 12.9543 44 24C44 35.0457 40.7439 44 36.7273 44Z" fill="currentColor"></path>
+</svg>
+</div>
+<h2 class="text-slate-900 dark:text-white text-xl font-bold leading-tight tracking-tight">AlgoTrade <span class="text-ai-purple">AI</span></h2>
+</div>
+<div class="flex items-center gap-6">
+<nav class="flex items-center gap-6">
+<a class="text-primary text-sm font-bold border-b-2 border-primary py-4" href="#">Terminal</a>
+<a class="text-slate-600 dark:text-slate-300 text-sm font-medium hover:text-primary transition-colors" href="#">Strategies</a>
+<a class="text-slate-600 dark:text-slate-300 text-sm font-medium hover:text-primary transition-colors" href="#">Portfolio</a>
+<a class="text-slate-600 dark:text-slate-300 text-sm font-medium hover:text-primary transition-colors" href="#">Logs</a>
+</nav>
+</div>
+</div>
+<div class="flex flex-1 justify-end gap-6 items-center">
+<div class="flex gap-2 items-center">
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-ai-purple/10 text-ai-purple border border-ai-purple/20">
+<span class="material-symbols-outlined text-sm">auto_awesome</span>
+<span class="text-xs font-bold uppercase tracking-wider">AI Core Active</span>
+</div>
+<button class="flex items-center justify-center rounded-lg size-10 bg-slate-100 dark:bg-border-dark text-slate-600 dark:text-white hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="flex items-center justify-center rounded-lg size-10 bg-slate-100 dark:bg-border-dark text-slate-600 dark:text-white hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border-2 border-ai-purple" data-alt="User profile avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDTzYoploazEZPb_ELy6kORLiorDaYusKwQlzkLEV7NuKtG_YtZ9hzSIO5a3Q7pX1cGOGZiqry3UJLnWUwg0EsQcKQKdTy9Xs2uVCZsSYSieC4ZveCOqJW1aZjRsiBGUh_WVvW0q5SLplGMApVhLye-nCd1mH-XSXZMW4jFFzOsUDjR0L3-0i3hPt1QbWf2biodnIkhO02-GCmtkZ2sW8U3iCzzcs6aIPB4mKih5oLsnCXTcpSNh9B1w49XxyE572uBIIHuHqkhyEg");'></div>
+</div>
+</header>
+<main class="flex flex-1 overflow-hidden">
+<aside class="w-72 border-r border-slate-200 dark:border-border-dark flex flex-col bg-background-light dark:bg-background-dark">
+<div class="p-4 border-b border-slate-200 dark:border-border-dark">
+<div class="flex justify-between items-center mb-1">
+<h2 class="text-xs font-bold uppercase tracking-widest text-slate-500">Watchlist</h2>
+<span class="text-[10px] font-medium text-slate-400">Real-time</span>
+</div>
+<div class="flex gap-2 mt-3">
+<button class="flex-1 py-1 bg-primary/20 text-primary text-[10px] font-bold rounded uppercase border border-primary/30">Main</button>
+<button class="flex-1 py-1 bg-slate-100 dark:bg-border-dark text-slate-500 text-[10px] font-bold rounded uppercase">Volatile</button>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar">
+<div class="group flex items-center justify-between p-4 border-b border-slate-100 dark:border-border-dark hover:bg-slate-50 dark:hover:bg-surface-dark cursor-pointer border-l-4 border-l-transparent hover:border-l-primary transition-all">
+<div>
+<p class="text-sm font-bold text-slate-900 dark:text-white">RELIANCE</p>
+<p class="text-[10px] text-slate-500 uppercase">NSE</p>
+</div>
+<div class="text-right">
+<p class="text-sm font-bold text-trading-green">2,450.20</p>
+<p class="text-[10px] text-trading-green">+0.85%</p>
+</div>
+</div>
+<div class="group flex items-center justify-between p-4 border-b border-slate-100 dark:border-border-dark hover:bg-slate-50 dark:hover:bg-surface-dark cursor-pointer border-l-4 border-l-ai-purple bg-ai-purple/5">
+<div>
+<p class="text-sm font-bold text-slate-900 dark:text-white">NIFTY 50</p>
+<p class="text-[10px] text-slate-500 uppercase">INDEX</p>
+</div>
+<div class="text-right">
+<p class="text-sm font-bold text-trading-green">19,450.20</p>
+<p class="text-[10px] text-trading-green">+0.45%</p>
+</div>
+</div>
+<div class="group flex items-center justify-between p-4 border-b border-slate-100 dark:border-border-dark hover:bg-slate-50 dark:hover:bg-surface-dark cursor-pointer border-l-4 border-l-transparent">
+<div>
+<p class="text-sm font-bold text-slate-900 dark:text-white">INFY</p>
+<p class="text-[10px] text-slate-500 uppercase">NSE</p>
+</div>
+<div class="text-right">
+<p class="text-sm font-bold text-trading-red">1,342.10</p>
+<p class="text-[10px] text-trading-red">-1.24%</p>
+</div>
+</div>
+<div class="group flex items-center justify-between p-4 border-b border-slate-100 dark:border-border-dark hover:bg-slate-50 dark:hover:bg-surface-dark cursor-pointer border-l-4 border-l-transparent">
+<div>
+<p class="text-sm font-bold text-slate-900 dark:text-white">BTC/USD</p>
+<p class="text-[10px] text-slate-500 uppercase">BINANCE</p>
+</div>
+<div class="text-right">
+<p class="text-sm font-bold text-trading-green">64,231.50</p>
+<p class="text-[10px] text-trading-green">+2.15%</p>
+</div>
+</div>
+<div class="group flex items-center justify-between p-4 border-b border-slate-100 dark:border-border-dark hover:bg-slate-50 dark:hover:bg-surface-dark cursor-pointer border-l-4 border-l-transparent">
+<div>
+<p class="text-sm font-bold text-slate-900 dark:text-white">HDFCBANK</p>
+<p class="text-[10px] text-slate-500 uppercase">NSE</p>
+</div>
+<div class="text-right">
+<p class="text-sm font-bold text-slate-400">1,520.00</p>
+<p class="text-[10px] text-slate-500">0.00%</p>
+</div>
+</div>
+</div>
+<div class="p-4 bg-slate-50 dark:bg-surface-dark mt-auto border-t border-slate-200 dark:border-border-dark">
+<div class="flex items-center gap-2 mb-3 text-[10px] font-bold text-slate-500 uppercase tracking-widest">
+<span class="material-symbols-outlined text-sm">memory</span> system load
+            </div>
+<div class="w-full bg-slate-200 dark:bg-border-dark h-1 rounded-full mb-1">
+<div class="bg-ai-purple h-full rounded-full w-[24%]"></div>
+</div>
+</div>
+</aside>
+<section class="flex-1 flex flex-col bg-background-light dark:bg-background-dark overflow-hidden relative">
+<div class="border-b border-slate-200 dark:border-border-dark px-4 flex items-center justify-between bg-white dark:bg-background-dark/50">
+<div class="flex gap-4">
+<button class="flex flex-col items-center justify-center border-b-[3px] border-b-ai-purple text-ai-purple pb-[13px] pt-4 px-2">
+<span class="text-sm font-bold leading-normal tracking-tight">NIFTY 50</span>
+</button>
+<button class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-slate-500 pb-[13px] pt-4 px-2 hover:text-slate-700 dark:hover:text-slate-300">
+<span class="text-sm font-bold leading-normal tracking-tight">BANK NIFTY</span>
+</button>
+<button class="flex items-center justify-center border-b-[3px] border-b-transparent text-slate-500 pb-[13px] pt-4 px-2 hover:text-slate-700">
+<span class="material-symbols-outlined text-lg">add</span>
+</button>
+</div>
+<div class="flex gap-4 items-center">
+<div class="flex items-center gap-2 text-xs font-bold text-slate-500">
+<span class="material-symbols-outlined text-sm">show_chart</span> Technical Score: <span class="text-trading-green">88/100</span>
+</div>
+<div class="h-4 w-px bg-border-dark"></div>
+<div class="flex gap-2">
+<button class="px-3 py-1 bg-trading-green text-white rounded font-bold text-xs uppercase">Buy</button>
+<button class="px-3 py-1 bg-trading-red text-white rounded font-bold text-xs uppercase">Sell</button>
+</div>
+</div>
+</div>
+<div class="flex-1 p-4 flex flex-col gap-4 overflow-hidden">
+<div class="flex-1 bg-white dark:bg-surface-dark border border-slate-200 dark:border-border-dark rounded-xl relative flex flex-col overflow-hidden">
+<div class="flex-1 bg-white dark:bg-surface-dark p-0 flex items-center justify-center overflow-hidden relative">
+<div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#137fec 0.5px, transparent 0.5px); background-size: 24px 24px;"></div>
+<div class="w-full h-full bg-cover bg-center rounded-lg opacity-90" data-alt="Professional dark candlestick trading chart with indicators" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDAG4PwRxi5Tb63Bof2tnufnj1WdOZEEe3MvmphM1NsXiqMWfzmBkEY3LcldSfiHYpn0UBCbzTp4DV9eRodp19TlQgVxJEn8KI3y9G0yiGX80zfMePwsJNiqbIYU8h7C7iw7o_15iJtTds01yRyHFkJRQe4dLfD5PWzWKRPlkBS9mSM56N9wgJ0ZcHBs87VqAt9_8OfoqfxOq7oKLHGlGBrnL2P3m0SD3df5xq0IgoJagH0afejAvo3EiLiPVg4eUT0HFrAGhKlJH8');">
+</div>
+<div class="absolute top-4 left-4 flex flex-col gap-2">
+<div class="bg-surface-dark/90 backdrop-blur-md border border-ai-purple/30 p-2 rounded-lg text-[10px] flex items-center gap-3">
+<span class="size-2 rounded-full bg-ai-purple animate-pulse"></span>
+<span class="font-bold text-white uppercase tracking-wider">AI Signal: Long Opportunity</span>
+<span class="text-slate-400">Confidence: 94%</span>
+</div>
+</div>
+</div>
+</div>
+<div class="h-48 bg-white dark:bg-surface-dark border border-slate-200 dark:border-border-dark rounded-xl flex flex-col overflow-hidden shadow-2xl ai-glow">
+<div class="px-4 py-2 border-b border-slate-200 dark:border-border-dark bg-slate-50 dark:bg-white/5 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-ai-purple text-lg">terminal</span>
+<h3 class="text-xs font-bold text-slate-500 uppercase tracking-widest">AI Command Center</h3>
+</div>
+<div class="flex items-center gap-4 text-[10px] font-medium text-slate-400">
+<span class="flex items-center gap-1 cursor-pointer hover:text-white"><span class="material-symbols-outlined text-sm">history</span> History</span>
+<span class="flex items-center gap-1 cursor-pointer hover:text-white"><span class="material-symbols-outlined text-sm">help</span> Help</span>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto p-4 custom-scrollbar space-y-3">
+<div class="flex items-start gap-3">
+<div class="size-6 rounded-full bg-ai-purple/20 flex items-center justify-center text-ai-purple">
+<span class="material-symbols-outlined text-sm">smart_toy</span>
+</div>
+<div class="flex-1">
+<p class="text-xs text-slate-300 bg-slate-800/50 p-2 rounded-lg inline-block border border-white/5">System online. Use natural language to execute trades or set alerts.</p>
+</div>
+</div>
+<div class="flex items-start gap-3 justify-end">
+<div class="flex-1 text-right">
+<p class="text-xs text-white bg-primary/20 p-2 rounded-lg inline-block border border-primary/30">Buy 50 shares of Reliance if RSI drops below 30 on 5m timeframe</p>
+</div>
+<div class="size-6 rounded-full bg-slate-700 flex items-center justify-center text-slate-300">
+<span class="material-symbols-outlined text-sm">person</span>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<div class="size-6 rounded-full bg-ai-purple/20 flex items-center justify-center text-ai-purple">
+<span class="material-symbols-outlined text-sm">smart_toy</span>
+</div>
+<div class="flex-1">
+<p class="text-xs text-trading-green bg-trading-green/10 p-2 rounded-lg inline-block border border-trading-green/20">
+<span class="font-bold">Order queued:</span> Will execute BUY 50 RELIANCE @ MKT when RSI (5m) &lt; 30. Current RSI: 42.1
+                            </p>
+</div>
+</div>
+</div>
+<div class="p-3 border-t border-slate-200 dark:border-border-dark bg-slate-50/50 dark:bg-white/5">
+<div class="relative flex items-center">
+<input class="w-full bg-white dark:bg-background-dark border border-slate-200 dark:border-border-dark rounded-lg pl-4 pr-12 py-2.5 text-sm focus:ring-1 focus:ring-ai-purple focus:border-ai-purple text-white placeholder:text-slate-500 command-gradient" placeholder="Type a prompt: 'Sell Nifty if it breaks 19400'..." type="text"/>
+<button class="absolute right-2 p-1.5 bg-ai-purple text-white rounded-md hover:bg-ai-purple/80 transition-all flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">send</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<aside class="w-80 border-l border-slate-200 dark:border-border-dark flex flex-col bg-background-light dark:bg-background-dark">
+<div class="flex-1 flex flex-col overflow-hidden">
+<div class="p-4 border-b border-slate-200 dark:border-border-dark flex justify-between items-center bg-slate-50 dark:bg-background-dark">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-ai-purple">hub</span>
+<h2 class="text-xs font-bold uppercase tracking-widest text-slate-500">Active AI Agents</h2>
+</div>
+<span class="text-[10px] font-bold text-ai-purple bg-ai-purple/10 px-2 py-0.5 rounded-full">4 Active</span>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar p-4 space-y-3">
+<div class="p-3 bg-white dark:bg-surface-dark border border-slate-200 dark:border-border-dark rounded-xl shadow-sm border-l-2 border-l-trading-green">
+<div class="flex justify-between items-start mb-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-trading-green">radar</span>
+<h4 class="text-xs font-bold dark:text-white">Breakout Scanner</h4>
+</div>
+<span class="text-[9px] font-bold text-trading-green uppercase">Live</span>
+</div>
+<p class="text-[10px] text-slate-400 mb-2">Scanning NIFTY Midcap 50 for volume breakouts...</p>
+<div class="flex items-center justify-between text-[9px] font-bold uppercase tracking-tight text-slate-500">
+<span>Last match: JINDALSTEL</span>
+<span>2m ago</span>
+</div>
+</div>
+<div class="p-3 bg-white dark:bg-surface-dark border border-slate-200 dark:border-border-dark rounded-xl shadow-sm border-l-2 border-l-ai-purple">
+<div class="flex justify-between items-start mb-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-ai-purple">shield</span>
+<h4 class="text-xs font-bold dark:text-white">Trailing Protector</h4>
+</div>
+<span class="text-[9px] font-bold text-ai-purple uppercase">Watching</span>
+</div>
+<p class="text-[10px] text-slate-400 mb-2">Managing trailing stop-loss for INFY and BTC...</p>
+<div class="flex items-center justify-between text-[9px] font-bold uppercase tracking-tight text-slate-500">
+<span>Active Trails: 2</span>
+<span>Locked: ₹1,200</span>
+</div>
+</div>
+<div class="p-3 bg-white dark:bg-surface-dark border border-slate-200 dark:border-border-dark rounded-xl shadow-sm border-l-2 border-l-primary">
+<div class="flex justify-between items-start mb-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-primary">psychology</span>
+<h4 class="text-xs font-bold dark:text-white">Sentiment Analyst</h4>
+</div>
+<span class="text-[9px] font-bold text-primary uppercase">Active</span>
+</div>
+<p class="text-[10px] text-slate-400 mb-2">Analyzing Twitter &amp; News for market sentiment...</p>
+<div class="w-full bg-border-dark h-1 rounded-full mb-1">
+<div class="bg-primary h-full rounded-full w-[85%]"></div>
+</div>
+<div class="text-[9px] font-bold text-trading-green text-center">BULLISH SENTIMENT (0.82)</div>
+</div>
+</div>
+</div>
+<div class="p-4 border-t border-slate-200 dark:border-border-dark bg-slate-50 dark:bg-background-dark/80">
+<div class="grid grid-cols-2 gap-3 mb-4">
+<div class="p-2 bg-surface-dark rounded border border-border-dark">
+<p class="text-[9px] text-slate-500 uppercase font-bold">AI Day P&amp;L</p>
+<p class="text-xs font-bold text-trading-green">+₹12,450</p>
+</div>
+<div class="p-2 bg-surface-dark rounded border border-border-dark">
+<p class="text-[9px] text-slate-500 uppercase font-bold">Bot Win Rate</p>
+<p class="text-xs font-bold text-white">74.2%</p>
+</div>
+</div>
+<button class="w-full py-2 bg-trading-red/10 text-trading-red border border-trading-red/20 rounded text-[10px] font-bold uppercase hover:bg-trading-red/20 transition-all">Emergency: Deactivate All Agents</button>
+</div>
+</aside>
+</main>
+<footer class="h-10 border-t border-slate-200 dark:border-border-dark bg-white dark:bg-background-dark px-6 flex items-center justify-between text-[10px] font-medium text-slate-500 z-50">
+<div class="flex gap-6 items-center">
+<div class="flex items-center gap-2">
+<span class="size-1.5 rounded-full bg-trading-green"></span>
+<span>NIFTY: 19,450.20 (+0.45%)</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="size-1.5 rounded-full bg-trading-green"></span>
+<span>BTC: 64,231.50 (+2.15%)</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="size-1.5 rounded-full bg-trading-red"></span>
+<span>VIX: 11.45 (-2.10%)</span>
+</div>
+</div>
+<div class="flex gap-4 items-center uppercase tracking-widest font-bold">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">bolt</span> Execution Latency: 4ms</span>
+<div class="h-3 w-px bg-slate-200 dark:border-border-dark"></div>
+<span class="text-ai-purple">AI Core v2.4-Neural</span>
+</div>
+</footer>
+
+</body></html>

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AlgoTrade Pro | Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                        "surface-dark": "#16222c",
+                        "border-dark": "#283039",
+                        "trading-green": "#00d16e",
+                        "trading-red": "#ff4d4d"
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #283039;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-border-dark bg-background-light dark:bg-background-dark px-6 py-3 sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-primary">
+<div class="size-8">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M36.7273 44C33.9891 44 31.6043 39.8386 30.3636 33.69C29.123 39.8386 26.7382 44 24 44C21.2618 44 18.877 39.8386 17.6364 33.69C16.3957 39.8386 14.0109 44 11.2727 44C7.25611 44 4 35.0457 4 24C4 12.9543 7.25611 4 11.2727 4C14.0109 4 16.3957 8.16144 17.6364 14.31C18.877 8.16144 21.2618 4 24 4C26.7382 4 29.123 8.16144 30.3636 14.31C31.6043 8.16144 33.9891 4 36.7273 4C40.7439 4 44 12.9543 44 24C44 35.0457 40.7439 44 36.7273 44Z" fill="currentColor"></path>
+</svg>
+</div>
+<h2 class="text-slate-900 dark:text-white text-xl font-bold leading-tight tracking-tight">AlgoTrade Pro</h2>
+</div>
+<label class="flex flex-col min-w-40 !h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+<div class="text-slate-400 flex border-none bg-slate-100 dark:bg-border-dark items-center justify-center pl-4 rounded-l-lg">
+<span class="material-symbols-outlined text-xl">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 border-none bg-slate-100 dark:bg-border-dark text-slate-900 dark:text-white focus:ring-0 h-full placeholder:text-slate-500 px-4 rounded-r-lg pl-2 text-sm font-normal" placeholder="Search instruments (eg: infy bse, nifty fut)"/>
+</div>
+</label>
+</div>
+<div class="flex flex-1 justify-end gap-6 items-center">
+<nav class="flex items-center gap-6">
+<a class="text-primary text-sm font-bold border-b-2 border-primary py-4" href="#">Dashboard</a>
+<a class="text-slate-600 dark:text-slate-300 text-sm font-medium hover:text-primary transition-colors" href="#">Orders</a>
+<a class="text-slate-600 dark:text-slate-300 text-sm font-medium hover:text-primary transition-colors" href="#">Holdings</a>
+<a class="text-slate-600 dark:text-slate-300 text-sm font-medium hover:text-primary transition-colors" href="#">Positions</a>
+<a class="text-slate-600 dark:text-slate-300 text-sm font-medium hover:text-primary transition-colors" href="#">Funds</a>
+</nav>
+<div class="flex gap-2 items-center">
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-green-500/10 text-trading-green border border-green-500/20">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-trading-green opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-trading-green"></span>
+</span>
+<span class="text-xs font-bold uppercase tracking-wider">API Connected</span>
+</div>
+<button class="flex items-center justify-center rounded-lg size-10 bg-slate-100 dark:bg-border-dark text-slate-600 dark:text-white hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="flex items-center justify-center rounded-lg size-10 bg-slate-100 dark:bg-border-dark text-slate-600 dark:text-white hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border-2 border-primary" data-alt="User profile avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDTzYoploazEZPb_ELy6kORLiorDaYusKwQlzkLEV7NuKtG_YtZ9hzSIO5a3Q7pX1cGOGZiqry3UJLnWUwg0EsQcKQKdTy9Xs2uVCZsSYSieC4ZveCOqJW1aZjRsiBGUh_WVvW0q5SLplGMApVhLye-nCd1mH-XSXZMW4jFFzOsUDjR0L3-0i3hPt1QbWf2biodnIkhO02-GCmtkZ2sW8U3iCzzcs6aIPB4mKih5oLsnCXTcpSNh9B1w49XxyE572uBIIHuHqkhyEg");'></div>
+</div>
+</header>
+<main class="flex flex-1 overflow-hidden">
+<!-- Left Sidebar: Watchlist -->
+<aside class="w-80 border-r border-slate-200 dark:border-border-dark flex flex-col bg-background-light dark:bg-background-dark">
+<div class="p-4 border-b border-slate-200 dark:border-border-dark">
+<div class="flex justify-between items-center mb-1">
+<h2 class="text-sm font-bold uppercase tracking-widest text-slate-500">Watchlist</h2>
+<span class="text-xs font-medium text-slate-400">7 / 50</span>
+</div>
+<div class="flex gap-2 mt-3">
+<button class="px-3 py-1 bg-primary text-white text-[10px] font-bold rounded uppercase">List 1</button>
+<button class="px-3 py-1 bg-slate-100 dark:bg-border-dark text-slate-500 text-[10px] font-bold rounded uppercase">Indices</button>
+<button class="px-3 py-1 bg-slate-100 dark:bg-border-dark text-slate-500 text-[10px] font-bold rounded uppercase">Crypto</button>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar">
+<!-- Watchlist Items -->
+<div class="group flex items-center justify-between p-4 border-b border-slate-100 dark:border-border-dark hover:bg-slate-50 dark:hover:bg-surface-dark cursor-pointer border-l-4 border-l-transparent hover:border-l-primary transition-all">
+<div>
+<p class="text-sm font-bold text-slate-900 dark:text-white">RELIANCE</p>
+<p class="text-[10px] text-slate-500 uppercase">NSE</p>
+</div>
+<div class="text-right">
+<p class="text-sm font-bold text-trading-green">2,450.20</p>
+<p class="text-[10px] text-trading-green">+0.85%</p>
+</div>
+</div>
+<div class="group flex items-center justify-between p-4 border-b border-slate-100 dark:border-border-dark hover:bg-slate-50 dark:hover:bg-surface-dark cursor-pointer border-l-4 border-l-primary bg-primary/5">
+<div>
+<p class="text-sm font-bold text-slate-900 dark:text-white">NIFTY 50</p>
+<p class="text-[10px] text-slate-500 uppercase">INDEX</p>
+</div>
+<div class="text-right">
+<p class="text-sm font-bold text-trading-green">19,450.20</p>
+<p class="text-[10px] text-trading-green">+0.45%</p>
+</div>
+</div>
+<div class="group flex items-center justify-between p-4 border-b border-slate-100 dark:border-border-dark hover:bg-slate-50 dark:hover:bg-surface-dark cursor-pointer border-l-4 border-l-transparent">
+<div>
+<p class="text-sm font-bold text-slate-900 dark:text-white">INFY</p>
+<p class="text-[10px] text-slate-500 uppercase">NSE</p>
+</div>
+<div class="text-right">
+<p class="text-sm font-bold text-trading-red">1,342.10</p>
+<p class="text-[10px] text-trading-red">-1.24%</p>
+</div>
+</div>
+<div class="group flex items-center justify-between p-4 border-b border-slate-100 dark:border-border-dark hover:bg-slate-50 dark:hover:bg-surface-dark cursor-pointer border-l-4 border-l-transparent">
+<div>
+<p class="text-sm font-bold text-slate-900 dark:text-white">BTC/USD</p>
+<p class="text-[10px] text-slate-500 uppercase">BINANCE</p>
+</div>
+<div class="text-right">
+<p class="text-sm font-bold text-trading-green">64,231.50</p>
+<p class="text-[10px] text-trading-green">+2.15%</p>
+</div>
+</div>
+<div class="group flex items-center justify-between p-4 border-b border-slate-100 dark:border-border-dark hover:bg-slate-50 dark:hover:bg-surface-dark cursor-pointer border-l-4 border-l-transparent">
+<div>
+<p class="text-sm font-bold text-slate-900 dark:text-white">HDFCBANK</p>
+<p class="text-[10px] text-slate-500 uppercase">NSE</p>
+</div>
+<div class="text-right">
+<p class="text-sm font-bold text-slate-400">1,520.00</p>
+<p class="text-[10px] text-slate-500">0.00%</p>
+</div>
+</div>
+</div>
+<div class="p-4 bg-slate-50 dark:bg-surface-dark mt-auto border-t border-slate-200 dark:border-border-dark">
+<button class="w-full flex items-center justify-center gap-2 py-3 bg-primary text-white rounded-lg font-bold text-sm shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all">
+<span class="material-symbols-outlined text-sm">add_circle</span>
+                    Create New Bot
+                </button>
+</div>
+</aside>
+<!-- Center Workspace: Chart & Stats -->
+<section class="flex-1 flex flex-col bg-background-light dark:bg-background-dark overflow-hidden">
+<!-- Tabs -->
+<div class="border-b border-slate-200 dark:border-border-dark px-4 flex items-center justify-between bg-white dark:bg-background-dark/50">
+<div class="flex gap-4">
+<button class="flex flex-col items-center justify-center border-b-[3px] border-b-primary text-primary pb-[13px] pt-4 px-2">
+<span class="text-sm font-bold leading-normal tracking-tight">NIFTY 50</span>
+</button>
+<button class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-slate-500 pb-[13px] pt-4 px-2 hover:text-slate-700 dark:hover:text-slate-300">
+<span class="text-sm font-bold leading-normal tracking-tight">BANK NIFTY</span>
+</button>
+<button class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-slate-500 pb-[13px] pt-4 px-2 hover:text-slate-700 dark:hover:text-slate-300">
+<span class="text-sm font-bold leading-normal tracking-tight">BTC/USD</span>
+</button>
+</div>
+<div class="flex gap-2">
+<button class="flex items-center gap-1.5 px-3 py-1.5 bg-trading-green/10 text-trading-green border border-trading-green/20 rounded font-bold text-xs uppercase tracking-wider">Buy</button>
+<button class="flex items-center gap-1.5 px-3 py-1.5 bg-trading-red/10 text-trading-red border border-trading-red/20 rounded font-bold text-xs uppercase tracking-wider">Sell</button>
+</div>
+</div>
+<!-- Dashboard Stats -->
+<div class="grid grid-cols-4 gap-4 p-4">
+<div class="bg-white dark:bg-surface-dark border border-slate-200 dark:border-border-dark rounded-xl p-5 flex flex-col gap-1">
+<p class="text-slate-500 text-xs font-bold uppercase tracking-wider">Total P&amp;L</p>
+<h3 class="text-2xl font-bold text-trading-green tracking-tight">₹45,200.50</h3>
+<p class="text-trading-green text-xs font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">trending_up</span> +₹5,400 (Today)
+                    </p>
+</div>
+<div class="bg-white dark:bg-surface-dark border border-slate-200 dark:border-border-dark rounded-xl p-5 flex flex-col gap-1">
+<p class="text-slate-500 text-xs font-bold uppercase tracking-wider">Margin Used</p>
+<h3 class="text-2xl font-bold dark:text-white tracking-tight">₹8,12,000</h3>
+<div class="w-full bg-slate-200 dark:bg-border-dark h-1.5 rounded-full mt-2">
+<div class="bg-primary h-full rounded-full w-[65%]"></div>
+</div>
+</div>
+<div class="bg-white dark:bg-surface-dark border border-slate-200 dark:border-border-dark rounded-xl p-5 flex flex-col gap-1">
+<p class="text-slate-500 text-xs font-bold uppercase tracking-wider">Active Bots</p>
+<div class="flex items-baseline gap-2">
+<h3 class="text-2xl font-bold dark:text-white tracking-tight">4</h3>
+<span class="text-slate-400 text-xs font-medium">/ 10 max</span>
+</div>
+<p class="text-slate-400 text-xs font-medium mt-1">3 Running, 1 Paused</p>
+</div>
+<div class="bg-white dark:bg-surface-dark border border-slate-200 dark:border-border-dark rounded-xl p-5 flex flex-col gap-1">
+<p class="text-slate-500 text-xs font-bold uppercase tracking-wider">Drawdown</p>
+<h3 class="text-2xl font-bold text-trading-red tracking-tight">-1.24%</h3>
+<p class="text-slate-400 text-xs font-medium mt-1">Across all strategies</p>
+</div>
+</div>
+<!-- Chart Area -->
+<div class="flex-1 px-4 pb-4">
+<div class="w-full h-full bg-white dark:bg-surface-dark border border-slate-200 dark:border-border-dark rounded-xl relative flex flex-col overflow-hidden">
+<div class="flex items-center justify-between p-3 border-b border-slate-100 dark:border-border-dark bg-slate-50/50 dark:bg-white/5">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 px-2 py-1 bg-slate-200 dark:bg-border-dark rounded text-xs font-bold">
+<span>5m</span>
+<span class="material-symbols-outlined text-sm">keyboard_arrow_down</span>
+</div>
+<div class="h-4 w-px bg-slate-200 dark:bg-border-dark"></div>
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-slate-400 text-lg cursor-pointer hover:text-primary">bar_chart</span>
+<span class="material-symbols-outlined text-slate-400 text-lg cursor-pointer hover:text-primary">query_stats</span>
+<span class="material-symbols-outlined text-slate-400 text-lg cursor-pointer hover:text-primary">add_alert</span>
+</div>
+</div>
+<div class="flex items-center gap-2 text-[10px] font-medium text-slate-400">
+<span class="flex items-center gap-1"><div class="size-2 rounded-full bg-trading-green"></div> O: 19,430</span>
+<span class="flex items-center gap-1"><div class="size-2 rounded-full bg-primary"></div> H: 19,480</span>
+<span class="flex items-center gap-1"><div class="size-2 rounded-full bg-trading-red"></div> L: 19,410</span>
+<span class="flex items-center gap-1"><div class="size-2 rounded-full bg-slate-500"></div> C: 19,450</span>
+</div>
+</div>
+<!-- Mock Candlestick Chart Placeholder -->
+<div class="flex-1 bg-white dark:bg-surface-dark p-6 flex items-center justify-center overflow-hidden relative">
+<div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#137fec 0.5px, transparent 0.5px); background-size: 24px 24px;"></div>
+<div class="w-full h-full bg-cover bg-center rounded-lg opacity-80" data-alt="Professional dark candlestick trading chart with indicators" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDAG4PwRxi5Tb63Bof2tnufnj1WdOZEEe3MvmphM1NsXiqMWfzmBkEY3LcldSfiHYpn0UBCbzTp4DV9eRodp19TlQgVxJEn8KI3y9G0yiGX80zfMePwsJNiqbIYU8h7C7iw7o_15iJtTds01yRyHFkJRQe4dLfD5PWzWKRPlkBS9mSM56N9wgJ0ZcHBs87VqAt9_8OfoqfxOq7oKLHGlGBrnL2P3m0SD3df5xq0IgoJagH0afejAvo3EiLiPVg4eUT0HFrAGhKlJH8');">
+</div>
+<button class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-black/60 backdrop-blur-md px-6 py-3 rounded-full flex items-center gap-3 border border-white/20 hover:bg-black/80 transition-all">
+<span class="material-symbols-outlined text-primary">play_circle</span>
+<span class="text-white font-bold text-sm tracking-wide">Enter Live Simulation</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Panel: Algo Bots -->
+<aside class="w-80 border-l border-slate-200 dark:border-border-dark flex flex-col bg-background-light dark:bg-background-dark">
+<div class="p-4 border-b border-slate-200 dark:border-border-dark flex justify-between items-center bg-slate-50 dark:bg-background-dark">
+<h2 class="text-sm font-bold uppercase tracking-widest text-slate-500">Algo Control</h2>
+<button class="text-xs font-bold text-trading-red bg-trading-red/10 px-2 py-1 rounded border border-trading-red/20 uppercase">Kill All</button>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar p-4 space-y-4">
+<!-- Bot Card 1 -->
+<div class="p-4 bg-white dark:bg-surface-dark border border-slate-200 dark:border-border-dark rounded-xl shadow-sm">
+<div class="flex justify-between items-start mb-3">
+<div>
+<h4 class="text-sm font-bold dark:text-white">Trend Reaper v2</h4>
+<p class="text-[10px] text-slate-400">NIFTY Options • 1m TF</p>
+</div>
+<div class="flex items-center gap-1.5 px-2 py-1 bg-trading-green/10 text-trading-green rounded text-[10px] font-bold uppercase">
+<span class="size-1.5 rounded-full bg-trading-green animate-pulse"></span>
+                            Active
+                        </div>
+</div>
+<div class="grid grid-cols-2 gap-2 mb-4">
+<div class="p-2 bg-slate-50 dark:bg-background-dark rounded border border-slate-100 dark:border-border-dark">
+<p class="text-[9px] text-slate-500 uppercase font-bold">Day P&amp;L</p>
+<p class="text-xs font-bold text-trading-green">+₹2,410</p>
+</div>
+<div class="p-2 bg-slate-50 dark:bg-background-dark rounded border border-slate-100 dark:border-border-dark">
+<p class="text-[9px] text-slate-500 uppercase font-bold">Trades</p>
+<p class="text-xs font-bold dark:text-white">12</p>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 py-1.5 bg-slate-100 dark:bg-border-dark text-slate-600 dark:text-white rounded text-[10px] font-bold uppercase hover:bg-slate-200 dark:hover:bg-slate-700">Settings</button>
+<button class="flex-1 py-1.5 bg-slate-100 dark:bg-border-dark text-slate-600 dark:text-white rounded text-[10px] font-bold uppercase hover:bg-slate-200 dark:hover:bg-slate-700">Pause</button>
+</div>
+</div>
+<!-- Bot Card 2 (Paused) -->
+<div class="p-4 bg-white dark:bg-surface-dark border border-slate-200 dark:border-border-dark rounded-xl shadow-sm opacity-70">
+<div class="flex justify-between items-start mb-3">
+<div>
+<h4 class="text-sm font-bold dark:text-white">Mean Rev BTC</h4>
+<p class="text-[10px] text-slate-400">BTCUSDT Perps</p>
+</div>
+<div class="flex items-center gap-1.5 px-2 py-1 bg-amber-500/10 text-amber-500 rounded text-[10px] font-bold uppercase">
+                            Paused
+                        </div>
+</div>
+<div class="grid grid-cols-2 gap-2 mb-4">
+<div class="p-2 bg-slate-50 dark:bg-background-dark rounded border border-slate-100 dark:border-border-dark">
+<p class="text-[9px] text-slate-500 uppercase font-bold">Day P&amp;L</p>
+<p class="text-xs font-bold text-trading-red">-₹1,120</p>
+</div>
+<div class="p-2 bg-slate-50 dark:bg-background-dark rounded border border-slate-100 dark:border-border-dark">
+<p class="text-[9px] text-slate-500 uppercase font-bold">Trades</p>
+<p class="text-xs font-bold dark:text-white">4</p>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 py-1.5 bg-primary text-white rounded text-[10px] font-bold uppercase">Resume</button>
+</div>
+</div>
+<!-- Bot Card 3 -->
+<div class="p-4 bg-white dark:bg-surface-dark border border-slate-200 dark:border-border-dark rounded-xl shadow-sm">
+<div class="flex justify-between items-start mb-3">
+<div>
+<h4 class="text-sm font-bold dark:text-white">SuperScalp ETH</h4>
+<p class="text-[10px] text-slate-400">ETHUSD • Seconds</p>
+</div>
+<div class="flex items-center gap-1.5 px-2 py-1 bg-trading-green/10 text-trading-green rounded text-[10px] font-bold uppercase">
+<span class="size-1.5 rounded-full bg-trading-green animate-pulse"></span>
+                            Active
+                        </div>
+</div>
+<div class="p-3 bg-primary/5 rounded border border-primary/10 mb-4">
+<p class="text-[9px] text-slate-500 uppercase font-bold mb-1">Current Entry</p>
+<div class="flex justify-between items-center">
+<span class="text-xs font-bold text-trading-green">Long @ 2,410.50</span>
+<span class="text-xs font-medium text-slate-400">SL: 2,395.00</span>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 py-1.5 bg-slate-100 dark:bg-border-dark text-slate-600 dark:text-white rounded text-[10px] font-bold uppercase">Modify</button>
+<button class="flex-1 py-1.5 bg-trading-red/10 text-trading-red border border-trading-red/20 rounded text-[10px] font-bold uppercase">Exit Pos</button>
+</div>
+</div>
+</div>
+<!-- Total Bot Stats -->
+<div class="p-4 border-t border-slate-200 dark:border-border-dark bg-slate-50 dark:bg-background-dark/80">
+<div class="flex justify-between items-center mb-1">
+<span class="text-xs font-medium text-slate-500 uppercase">Algo Day P&amp;L</span>
+<span class="text-sm font-bold text-trading-green">+₹8,450.00</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-xs font-medium text-slate-500 uppercase">Success Rate</span>
+<span class="text-sm font-bold dark:text-white">68%</span>
+</div>
+</div>
+</aside>
+</main>
+<!-- Bottom Summary Bar -->
+<footer class="h-10 border-t border-slate-200 dark:border-border-dark bg-white dark:bg-background-dark px-6 flex items-center justify-between text-[10px] font-medium text-slate-500 z-50">
+<div class="flex gap-6 items-center">
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-trading-green"></span>
+<span>NIFTY: 19,450.20 (+0.45%)</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-trading-green"></span>
+<span>BANK NIFTY: 43,890.10 (+0.62%)</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-trading-red"></span>
+<span>INDIA VIX: 11.45 (-2.10%)</span>
+</div>
+</div>
+<div class="flex gap-4 items-center uppercase tracking-widest font-bold">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">schedule</span> Market Open</span>
+<div class="h-3 w-px bg-slate-200 dark:border-border-dark"></div>
+<span class="text-primary">v4.2.0-stable</span>
+</div>
+</footer>
+</body></html>
